@@ -1,0 +1,748 @@
+
+--- 2.Nociones fundamentales-conjuntos.pdf ---
+2. Las nociones fundamentales
+2.1. Introducci´ on a las nociones fundamentales
+Antes de comenzar a construir el conocimiento matem´atico, todo buen explorador nece-
+sita un mapa del territorio. Esta primera parte de nuestro libro es precisamente eso: un
+esqueleto conceptual de lo que queremos lograr.
+Toda la matem´atica que estudiar´as se sostiene sobre tres pilares fundamentales:
+1.Los Conjuntos Num´ ericos:Nuestros ingredientes.
+2.Las Operaciones:Nuestras acciones.
+3.El Orden de Operatoria:Nuestra receta (las reglas del juego).
+Las siguientes secciones te dar´an una vista panor´amica de estas grandes ideas.
+IDEA CLA VE: La Visi´ on del Explorador
+Es importante que leas esta introducci´on como quien mira un mapa desde un pun-
+to alto: el objetivo es reconocer el destino, no memorizar cada detalle del camino
+todav´ıa. Tu ´unica misi ´on en esta etapa es familiarizarte con la estructura general.
+Una vez que tengamos esta visi ´on panor ´amica, el ritmo del libro cambiar ´a y pro-
+fundizaremos en cada idea.
+2.1.1. Los conjuntos num´ ericos
+HISTORIA: Un Legado de Milenios
+La historia de las matem´aticas es, en esencia, la historia de la civilizaci´on. Han sido
+el lenguaje con el que hemos construido nuestro mundo, desde las primeras ciuda-
+des hasta la inteligencia artificial. El conocimiento que hoy damos por sentado es el
+resultado de una odisea intelectual de miles de a˜nos. Grandes mentes han decanta-
+do este saber hasta convertirlo en ´areas como el C ´alculo, el ´Algebra, la Geometr´ıa
+y la Estad´ıstica.
+Para que todo esto funcione, las matem ´aticas se construyen sobre reglas l ´ogicas muy
+firmes. Imagina un rascacielos:
+Los cimientos son los *Axiomas* (verdades que aceptamos sin demostrar).
+Los pisos son los *Teoremas* (verdades que demostramos usando los axiomas).
+Todo esto forma unaTeor´ ıa. En nuestro caso, nos basaremos en la **Teor´ıa de Conjun-
+tos**, impulsada por el matem´atico Georg Cantor.
+Naomi Stephanie Urrea Salinas 8¿Qu´ e es un Conjunto?
+Definici´ on Intuitiva
+Un conjunto es como una ”bolsa. o colecci´on bien definida de objetos, a los cuales
+llamamoselementos. Generalmente se denotan con letras may ´usculas (A,B,C...).
+Por ejemplo, el conjuntoAtiene n ´umeros:
+A={1, 2, 3, 4}
+Pero el conjuntoBpuede tener letras y n ´umeros mezclados:
+B={1, 2,a,b}
+La Jerarqu´ ıa de los N ´ umeros
+Aunque existen infinitos tipos de conjuntos, en la escuela y en la PAES nos interesan unos
+muy especiales: los que agrupan a los n ´umeros seg ´un sus caracter ´ısticas y su historia.
+Estos conjuntos est´an organizados como ”mu˜necas rusas”(uno dentro de otro).
+Desde el m´as peque˜no hasta el m´as grande, el orden es:
+(C)
+(R)
+(Q)
+(Z)
+(N)
+(Q ∗)
+Naomi Stephanie Urrea Salinas 9IDEA CLA VE: Tu foco para la PAES
+Aunque el mapa completo incluye a los N ´umeros Complejos (C), en el colegio y
+para la prueba PAES nos enfocaremos casi exclusivamente hasta los **N ´umeros
+Reales (R)**. Los complejos solo se ven como una pincelada final. As ´ı que no te
+agobies: dominando los Reales, tienes el ´exito asegurado.
+A continuaci ´on, construiremos estos conjuntos uno por uno, comenzando por los m ´as
+b´asicos: los que usamos para contar.
+Naomi Stephanie Urrea Salinas 102.1.2. El Conjunto de los N ´ umeros Naturales (N)
+El conjunto de los n ´umeros naturales es la colecci ´on m ´as fundamental e intuitiva que
+existe. Son los primeros que la mente humana aprende y utiliza, representando la idea
+de cantidad para elementos enteros.
+HISTORIA: La Primera Abstracci´ on
+Nacen de la necesidad m ´as b ´asica de cualquier civilizaci ´on:contar. Su prop ´osito
+original fue responder a la pregunta fundamental ”¿cu ´antos hay?”. Las primeras
+sociedades los usaron para contar sus animales, miembros de la tribu o d ´ıas en-
+tre lunas llenas. Adem´as de contar (cardinalidad), nos permitenordenar(primero,
+segundo, tercero...), sentando las bases de la l´ogica.
+Definici´ on Formal
+El conjunto de los n ´umeros naturales se denota con el s´ımboloNy se define como
+un conjunto infinito y ordenado que comienza desde la unidad:
+N={1, 2, 3, 4, 5, 6, . . . ,+∞}
+IDEA CLA VE: El Dilema del Cero y la PAES
+Existe un gran debate matem´atico: ¿El cero es natural?
+En computaci´on y teor´ıa de conjuntos: A veces S´I se incluye (N0).
+Para la PAES y el Ministerio: NO se incluye.
+Para efectos de este libro y tu prueba, los naturales parten en el1. Si queremos
+incluir el cero, usaremos el s´ımboloN0.
+N
+1 2
+34 5
+. . .
+Diagrama de Conjunto
+(Colecci´on de elementos)
+1 2 3 4 5 6
+. . .∞
+Recta Num´ erica
+(Orden y Secuencia)
+Naomi Stephanie Urrea Salinas 112.1.3. El Conjunto de los N ´ umeros Enteros (Z)
+El conjunto de los n ´umeros enteros representa la primera gran expansi ´on de nuestro
+universo num´erico. Incluye a todos los n´umeros naturales, al cero y a los opuestos de los
+naturales: los n´umeros negativos. Es el conjunto que introduce los conceptos dedirecci´ on
+yequilibrio.
+IDEA CLA VE: El Salto Conceptual
+Epistemol´ogicamente, este fue un salto inmenso. Mientras los naturales describen
+lo que puedes ver y tocar, los enteros describen ideas abstractas. Pi ´ensalo as´ı:No
+puedes tener -3 manzanas en la mano, pero s´ ı puedes DEBER 3 manzanas.Este
+conjunto nos permite modelar la ausencia, la deuda, las temperaturas bajo cero y
+la profundidad bajo el nivel del mar.
+HISTORIA: Contabilidad y Comercio
+Su nacimiento est´a ligado al dinero. Civilizaciones como la india (aprox. siglo VII)
+fueron pioneras en usar el cero y los negativos para registrar cr ´editos y deudas. El
+cero dej´o de ser solo un espacio vac´ıo para convertirse en unpunto de equilibrio,
+y los negativos surgieron para solucionar restas que antes eran ¨ımposibles”(como
+5−8).
+Definici´ on Formal
+El conjunto se denota con el s ´ımboloZ(del alem ´anZahlen, que significa ”n ´ume-
+ros”). Es infinito en ambas direcciones:
+Z={. . . ,−4,−3,−2,−1, 0, 1, 2, 3, 4, . . .}
+Z
+N
+-3 -1
+-10
+0
+Relaci´ on de Inclusi´ on
+(Todo natural es entero)
+0 1 2 3−1−2−3
++∞−∞
+Recta Num´ erica
+(Simetr´ıa y Direcci´on)
+Naomi Stephanie Urrea Salinas 122.1.4. El Conjunto de los N ´ umeros Racionales (Q)
+El conjunto de los n ´umeros racionales representa la siguiente gran expansi´on de nuestro
+sistema num ´erico, nacido para dar respuesta a un problema que los enteros no siem-
+pre pod´ıan resolver: la divisi´on. Son todos aquellos n ´umeros que pueden expresarse co-
+mo una fracci ´on o, como su nombre lo indica, como una *raz ´on* (proporci´on) entre dos
+n ´umeros enteros.
+HISTORIA: De lo Discreto a lo Continuo
+Epistemol´ogicamente, los racionales marcan el paso del pensamiento discreto (con-
+tar objetos enteros) al pensamiento de lo divisible. La realidad no solo se cuenta,
+tambi´en se parte y se mide. Hist ´oricamente, civilizaciones como la egipcia y la ba-
+bil´onica desarrollaron las fracciones para la agrimensura (medici´on de tierras) y el
+comercio. ¿C ´omo repartir una cosecha o un terreno de forma justa? La respuesta
+estaba en las fracciones. Son la primera herramienta para la precisi´on.
+Definici´ on Formal
+El conjunto se denota con el s ´ımboloQ(del italianoQuoziente). Se define como el
+conjunto de todos los n ´umeros que pueden escribirse de la forma a
+b:
+Q=
+n a
+b
+ a,b∈Zyb̸=0
+o
+Dondeaes elnumeradorybes eldenominador(que jam ´as puede ser cero). Todo
+entero es racional, puesn= n
+1 .
+IDEA CLA VE: Las Mil Caras de un N´ umero
+Una de las grandes cualidades (y dificultades) de los racionales es que tienen mu-
+chas formas de visualizarse. Un mismo n ´umero puede ”vestirse”de:
+Fracci´on ( 1
+2)
+Decimal (0,5)
+Porcentaje (50 %)
+N ´umero Mixto
+En mi experiencia docente, he notado que aqu´ı radica la principal dificultad: enten-
+der que son diferentes idiomas para expresar la misma idea. Este libro se enfocar ´a
+en que domines esta traducci´on a la perfecci´on.
+Ejemplos de racionales en sus distintas formas:
+Q={. . . ;−4;− 5
+2;−1; 0; 0,25; 1
+3; 2; 2,76; . . .}
+Naomi Stephanie Urrea Salinas 13Q
+Z
+N
+Jerarqu´ ıa Completa de los Racionales
+−5 −4 −3 −2 −1 0 1 2 3 4 5
+− 5
+2 50 % 3.3
+Densidad en la Recta Num´ erica
+Naomi Stephanie Urrea Salinas 142.1.5. El Conjunto de los N ´ umeros Reales (R)
+El conjunto de los n ´umeros reales es la uni ´on de los n ´umeros racionales con un nuevo y
+fascinante tipo de n´umero: los irracionales. Su prop´osito es “completar” la recta num´eri-
+ca, llenando todos los infinitos “huecos” que los racionales dejan vac ´ıos, creando as´ı un
+continuoperfecto.
+HISTORIA: La Crisis de los Pitag´ oricos
+Epistemol´ogicamente, la existencia de los n ´umeros reales provoc ´o una de las pri-
+meras grandes crisis del pensamiento occidental. Los antiguos griegos cre ´ıan que
+todo el universo pod´ıa explicarse con enteros y fracciones. Pero cuando descubrie-
+ron que la diagonal de un cuadrado de lado 1 (
+√
+2)no se pod´ ıa escribir como
+fracci´ on, su visi´on del mundo se derrumb ´o. Esto demostr ´o que la realidad era in-
+finitamente m´as compleja. Hist ´oricamente, los reales nacen de lageometr´ ıay son
+indispensables para el c´alculo, la f´ısica y la ingenier´ıa moderna.
+Definici´ on Formal
+El conjunto de los n ´umeros reales se denota con el s ´ımboloRy se define como la
+uni´on de todos los n ´umeros racionales (Q) e irracionales (Q∗):
+R=Q∪Q ∗
+Su propiedad fundamental es laCompletitud: Tienen una correspondencia uno a
+uno con los puntos de una l´ınea recta infinita. No queda ning´un espacio vac´ıo.
+Un Vistazo a los N ´ umeros Irracionales (Q∗)
+Dentro de los reales, encontramos a esta familia de n´umeros rebeldes que no pueden ser
+expresados como fracci´on.
+¿Qu´ e son?Son todos aquellos n´umeros reales queno son racionales. Son la “contrapar-
+te” exacta de los racionales.
+Principales Caracter´ ısticas:Su rasgo m´as distintivo es su expresi ´on decimal: esinfinita
+y no peri´ odica. A diferencia de1
+3 =0,333 . . . (que repite un patr ´on), los decimales de un
+irracional (π,
+√
+2,e) siguen para siempre sin repetirse jam ´as.
+Definici´ on Formal de Irracionales
+El conjuntoQ ∗ se define por exclusi´on:
+Q∗ ={x|x∈Ryx/∈Q}
+”Son los reales que NO son racionales”.
+Naomi Stephanie Urrea Salinas 15Ejemplos mezclados en la recta real:
+R={· · · −e;− 5
+2; 0; 0,25;
+√
+2; 2;π; . . .}
+R
+Q∗
+Irracionales
+Q
+Z
+N
+Racionales
+Estructura de los N´ umeros Reales
+(La uni´on de dos mundos disjuntos)
+−5 −4 −3 −2 −1 0 1 2 3 4 5
+− 5
+2 0,5 πϕ−
+√
+2
+La Recta Real Completa
+(Azul = Racionales, Morado = Irracionales)
+Naomi Stephanie Urrea Salinas 162.1.6. El Conjunto de los N ´ umeros Complejos (C)
+El conjunto de losn ´ umeros complejoses la culminaci´on de nuestra expansi´on num´erica.
+Nace de la necesidad de resolver ecuaciones que ni siquiera los n ´umeros reales pod´ıan
+solucionar, introduciendo una nueva dimensi´on al mundo de los n´umeros. Cada n´umero
+complejo es una combinaci´on de un n ´umero real y un n´umero imaginario.
+HISTORIA: ¿Para qu´ e sirven principalmente?
+Epistemol´ogicamente, representan el triunfo de la abstracci ´on matem´atica. Inicial-
+mente llamados ¨ımaginariosc ¸on escepticismo, demostraron ser herramientas po-
+derosas para describir el mundo real.
+Origen:Siglo XVI, con Gerolamo Cardano intentando resolver ecuaciones
+c ´ubicas con ra´ıces negativas.
+Usos Hoy:Son el lenguaje natural de laIngenier´ ıa El´ ectrica(corriente alter-
+na), laF´ ısica Cu´ antica, el procesamiento de se˜nales y la aerodin´amica.
+Son esenciales para describir cualquier fen´omeno que involucreondas, rotaciones
+u oscilaciones.
+Definici´ on Formal
+El conjunto se denota con el s´ımboloCy se define como el conjunto de n ´umeros de
+la formaa+bi:
+C={a+bi|a,b∈R}
+Dondeaes laparte realybes laparte imaginaria. El gran logro de este conjunto
+es elTeorema Fundamental del ´Algebra: garantiza que toda ecuaci ´on polin´omica
+tiene soluci´on.
+Un Vistazo a los N ´ umeros Imaginarios
+¿Qu´ e son?Los n´umeros imaginarios son aquellos cuyo cuadrado es un n ´umero real ne-
+gativo. Todos ellos son m´ultiplos de una unidad fundamental: el n ´umeroi.
+La Unidad Imaginaria (i)
+La propiedad que define aies que su cuadrado es igual a -1:
+i2 =−1=⇒i=
+√
+−1
+N ´umeros como 3i,−5ioπise conocen comon ´ umeros imaginarios puros. Formal-
+mente, el conjunto de los imaginarios puros es:
+I={bi|b∈R,b̸=0}
+Es decir, es un complejo donde la parte real es cero (0+bi).
+Naomi Stephanie Urrea Salinas 17C
+R
+Q∗
+Q
+Z
+N
+I
+(Imaginarios Puros)
+3i −i
+√−4
+Mapa completo de los n´ umeros. Los Complejos (C) unen el mundo Real (R) con el mundo
+Imaginario (I).
+Eje Real
+Eje Imaginario
+|z|
+z=3+4i
+3
+4i
+El Plano de Argand-Gauss. A diferencia de la recta real que es una l´ ınea (1D), los
+n´ umeros complejos viven en un plano (2D). El ejemplo muestra el n´ umero
+z=3+4i.
+Naomi Stephanie Urrea Salinas 18TABLA RESUMEN: ¿A QU´E CONJUNTO PERTENECE?
+N ´ umero N Z Q Q∗ R I C
+5 ✓ ✓ ✓ ✗ ✓ ✗ ✓
+−7 ✗ ✓ ✓ ✗ ✓ ✗ ✓
+0 ✗ ✓ ✓ ✗ ✓ ✗ ✓
+3
+4 ✗ ✗ ✓ ✗ ✓ ✗ ✓
+0,25 ✗ ✗ ✓ ✗ ✓ ✗ ✓
+0.¯3 ✗ ✗ ✓ ✗ ✓ ✗ ✓
+√
+2 ✗ ✗ ✗ ✓ ✓ ✗ ✓
+ß ✗ ✗ ✗ ✓ ✓ ✗ ✓
+√
+9(=3) ✓ ✓ ✓ ✗ ✓ ✗ ✓
+3i ✗ ✗ ✗ ✗ ✗ ✓ ✓
+2+5i ✗ ✗ ✗ ✗ ✗ ✗ ✓
+√−4(=2i) ✗ ✗ ✗ ✗ ✗ ✓ ✓
+Nota:Irepresenta a los Imaginarios Puros.
+Naomi Stephanie Urrea Salinas 19
+--- 3.Operatoria y orden de operatoria.pdf ---
+2.2. Las operaciones: El motor de las matem´ aticas
+Ahora que conocemos nuestros ingredientes (los n ´umeros), es momento de aprender a
+mezclarlos. Aqu´ı es donde entran en juego lasoperaciones matem´ aticas.
+Solemos pensar que las matem´aticas tratan solo de n´umeros, pero la verdad es que estos,
+en conjunto con las operaciones, representan ideas y acciones de la vida cotidiana.Cada
+operaci´ on es como un verbo.
+Si tengo 2 manzanas y lasjuntocon otras 3, tendr ´e 5. El verbo juntar es lasuma.
+Si en una carreraavanzo500 metros y luego otros 400, he avanzado 900. Avanzar
+tambi´en es sumar.
+Podr´ıamos encontrar much´ısimos verbos que representan la suma: agregar, subir, com-
+binar, etc.
+2.2.1. El lenguaje de los s´ ımbolos
+Para escribir estas ideas de forma universal y precisa, las matem ´aticas utilizan un len-
+guaje propio: el de loss´ ımbolos. Entender este lenguaje es fundamental, porque un mis-
+mo par de n ´umeros puede representar ideas completamente distintas dependiendo del
+s´ımbolo que los conecte.
+Mira c´omo cambian los n ´umeros 3 y 5 seg´un qui´en los opere:
+MISMO N ´UMERO, DISTINTA ACCI ´ON
+S´ ımbolo Significado (La Acci´ on) Resultado
+3+5 Juntar o agregar 8
+3·5 Repetir 3 veces el 5 15
+35 Multiplicar el 3 por s´ı mismo 5 veces 243
+5√
+3 Un n ´umero que elevado a 5 da 3. ≈1,24
+log3 5 Un n ´umero que, al elevarlo al 3, te da 5. ≈1,46
+Usando los mismos n ´umeros, la idea cambia radicalmente solo por cambiar la notaci ´on.
+Por lo tanto, es indispensable que reflexiones y entiendas a qu´e se refiere cada s´ımbolo si
+quieres comprender lo que est´a sucediendo.
+Naomi Stephanie Urrea Salinas 202.2.2. La Evoluci´ on Matem´ atica: Optimizar
+A lo largo de la historia, el ser humano se ha enfrentado a problemas cada vez m´as com-
+plejos, impulsando la invenci ´on de operaciones m´as potentes. Si todos los d´ıas cosechas
+15 papas, ¿cu´antas tendr´as en un a˜no? Podr´ıas sumar 15+15+15... 365 veces, pero ser ´ıa
+ineficiente.
+IDEA CLA VE: El Arte de Abreviar
+La historia de la matem´atica es la historia de laoptimizaci´ on.
+La **Multiplicaci´on** naci´o como una ”S´uper-Suma”para no sumar tantas ve-
+ces.
+La **Potencia** naci ´o como una ”S ´uper-Multiplicaci´on”para no multiplicar
+tantas veces.
+Todo se intenta abreviar para volvernos m ´as poderosos en los c ´alculos y resolver
+problemas con mayor volumen de informaci´on.
+2.2.3. El Principio del Inverso: Hacer y Deshacer
+Finalmente, no solo se trata de inventar operaciones para hacer cosas; tambi ´en necesita-
+mos saber c´omo deshacerlas.
+Operaciones Inversas
+Para cada acci´on de hacer, existe una forma de deshacer. Esta simetr´ıa es lo que nos
+permitir´a resolver ecuaciones (despejar la X) m´as adelante.
+Si puedo juntar (Sumar)↔Debo poder quitar (Restar).
+Si puedo amplificar (Multiplicar)↔Debo poder reducir (Dividir).
+A lo largo de tu aprendizaje, ir ´as dominando operaciones cada vez m ´as sofisticadas. El
+prop´osito de este viaje es que tengas la perspicacia para elegir la herramienta correcta
+ante cada desaf´ıo.
+Naomi Stephanie Urrea Salinas 21MAPA DE OPERACIONES MATEM´ATICAS
+Nombre de la Operaci´ on S´ ımbolo Com ´ un
+Suma (Adici´on) a+b
+Resta (Sustracci´on) a−b
+Multiplicaci´on a·b
+Divisi´on a÷bo a
+b
+Potencia ab
+Ra´ız n√a
+Logaritmo logb(a)
+Porcentaje %
+Factorial n!
+Sumatoria ∑
+Productoria ∏
+L´ımite l´ım
+Derivada d
+dx f(x)of ′(x)
+Integral
+R
+f(x)dx
+Naomi Stephanie Urrea Salinas 222.3. El orden de operatoria: La receta maestra
+El orden de operatoria es el tercer eslab´on de nuestra construcci´on.
+Tenemos losingredientes(N ´umeros).
+Tenemos losutensilios(Operaciones).
+Ahora necesitamos lareceta(El Orden).
+En la vida diaria, el orden importa. Si pones los cubiertos antes del mantel, la mesa que-
+da mal puesta. En matem ´aticas pasa lo mismo: hay un orden l ´ogico estricto para evitar
+ambig ¨uedades.
+2.3.1. PAPOMUDAS: La Jerarqu´ ıa Oficial
+Para no obtener diez resultados distintos en un mismo problema, seguimos esta jerarqu´ıa
+sagrada:
+1. PAr´entesis 2. POtencias 3. MUlt/Div 4. Ad/Sust
+Lo m´as interno (y Ra´ıces) Izquierda a Derecha Lo ´ultimo
+2.3.2. ¿Por qu´ e este orden y no otro?
+La raz´on es profunda: las operaciones complejas son formas comprimidas de las simples.
+Descomprimiendo la informaci´ on
+Todo se puede descomponer en sumas.
+3+5·4
+La multiplicaci ´on 5·4 es una ”s ´uper-suma”(5+5+5+5). Debemos resolverla
+primero para saber qu´e n ´umero estamos sumando realmente.
+Mira la diferencia entre hacerlo bien y hacerlo mal:
+CAMINO CORRECTO
+3+5·4
+3+20
+23✓
+CAMINO INCORRECTO
+3+5·4
+8·4
+32✗
+Al sumar antes, cambiaste el problema: multiplicaste el 8, no el 5.
+Naomi Stephanie Urrea Salinas 23ATENCION: REGLA DE ORO: El Empate
+Cuando te encuentres con operaciones de la misma jerarqu ´ıa (ej: multiplicaci´on y
+divisi´on juntas),NOse hace primero la multiplicaci ´on. Se resuelven estrictamente
+DE IZQUIERDA A DERECHA.
+20÷5·2=⇒4·2=8(Correcto)
+20÷5·2|{z}
+10
+=⇒20÷10=2(INCORRECTO)
+2.3.3. Ejemplos Resueltos Paso a Paso
+1. Enteros y Par´ entesis:
+1−(−3)·(−2−6)
+1−(−3)·(−2−6)1. Par´ entesis primero
+=1−(−3)·(−8)2. Multiplicaci´ on
+=1−(24)3. Resta final
+=−23
+2. Potencias y Ra´ ıces: √
+36+ (10−5) 2 ÷5
+=
+√
+36+ (5) 2 ÷51. Par´ entesis
+=6+25÷52. Potencias y Ra´ ıces
+=6+53. Divisi´ on
+=114. Suma final
+Naomi Stephanie Urrea Salinas 24
+--- 4.Numeros naturales y la suma.pdf ---
+2.4. El Primer Ingrediente: Los N ´ umeros Naturales (N)
+Ya tenemos nuestras tres nociones b´asicas: losconjuntos num´ ericosser´an los ingredien-
+tes, lasoperacionesser ´an nuestras acciones para mezclarlos y elorden de operatoria
+ser´a nuestra receta. Te he presentado estas ideas para que tengas una noci´on del destino,
+pero todo gran viaje comienza con un solo paso.
+Comenzaremos desde el conjunto m´as peque ˜no y la idea m´as simple. Ver´as que los con-
+ceptos surgen de manera espont´anea. Las matem´aticas nacen de hacerse preguntas.
+IDEA CLA VE: Habilidad de F´ abrica: Comparar
+El ser humano ha evolucionado gracias a su visi ´on. Si tuvieras que saltar un muro
+de 15 cm, lo har ´ıas sin pensar; si fuera de 3 metros, te detendr´ıas. ¿Qu´e habilidad
+innata nos permite esto? No es contar (eso se aprende). Estudios en biolog´ıa evolu-
+tiva demuestran que nuestra verdadera habilidad de f´abrica esCOMPARAR.
+Imagina que est´as en un mundo sin n ´umeros y te muestro lo siguiente:
+Mont´on A
+Vs
+Mont´on B
+Sin saber contar, tu vista sabe inmediatamente que en la izquierda hay ”m´ as”.
+Por lo tanto, concluimos que el concepto de esa cantidad (cinco) es mayor que el de la
+otra (dos). Simplemente mirando, sabemos que5>2.
+2.4.1. ¿Qu´ e es un n ´ umero?
+Ahora, ¿qu´e significan realmente 5 y 2? ¿Qu´e tienen en com ´un los siguientes objetos?
+5 Manzanas
+¿Qu´e comparten?
+5 Figuras
+A simple vista, nada. Son formas y colores distintos. Pero comparten algo fundamental:
+lacantidad. En ambos grupos hay una ”quintiplicidad”. Los seres humanos necesitaron
+asignar un s´ımbolo a esta idea abstracta. As´ı nacieron los n´umeros.
+Naomi Stephanie Urrea Salinas 252.4.2. Construyendo la Recta Num´ erica
+Siguiendo esta idea de comparar, podemos ordenar el mundo.
+Ya vimos que 5>2.
+Si comparamos 5 con 7, visualmente el 7 es mayor.
+Por l´ogica: Si el 5 est´a m´as all´a del 2, el 7 debe estar m´as all´a del 5.
+Si organizamos todas las cantidades en una secuencia, creamos laRecta Num´ erica Na-
+tural.
+1 2 3 4 5 6 7 8
+. . .∞
+Y as´ı nace nuestro primer conjunto, surgido de la necesidad de contar: losN ´ umeros
+Naturales.
+HISTORIA: El Cero: ¿Un n´ umero natural?
+Te habr´as dado cuenta de que nuestra recta comienza en el 1. Esto no es un ac-
+cidente. Representar 5 manzanas es f ´acil, pero ¿c ´omo representas laausenciade
+manzanas? El cero apareci´o tard´ıamente (India, siglo VII) como un n´umero propio.
+Esto cre´o un debate eterno:
+Ciencias de la Computaci´ on:Suelen incluirlo ({0, 1, 2...}).
+Teor´ ıa de N ´ umeros (Tradicional):Lo excluyen.
+ATENCION: CONVENCI ´ON PAES
+Para efectos de este libro y de tu prueba de selecci ´on universitaria:NO conside-
+raremos al cero (0) como parte de los N ´ umeros Naturales.Nuestro conjunto co-
+mienza siempre desde el 1.
+N={1, 2, 3, 4, . . .}
+Si queremos incluir el cero, usaremos el s´ımboloN0.
+Naomi Stephanie Urrea Salinas 262.5. La Suma: La Acci´ on de Juntar
+Una vez que el ser humano desarroll´o la noci´on de cantidad, pose´ıa una gran herramien-
+ta para cuantificar el mundo. Pero no bastaba con contar; era necesario mezclar.
+Observa lo que pasa cuando tenemos dos grupos distintos y decidimos unirlos:
+5
++
+2 7 (Total)
+Aqu´ı aparece nuestra primera operaci´on, la m´as intuitiva de todas: laSUMA. Resulta que
+cuando combinas dos cantidades, estas te entregan una nueva cantidad total. Si camino
+15 pasos y luego 18, en total habr´e avanzado 33 pasos.
+HISTORIA: Constructores de Imperios
+Esta necesidad de representar acciones cotidianas hizo ´util el lenguaje matem´atico.
+Civilizaciones como la egipcia y la babil ´onica depend´ıan de la suma para todo:
+desde contar los sacos de grano de una cosecha y calcular impuestos, hasta medir
+los bloques de piedra para construir sus templos.
+La realidad es que la suma es un camale´on; puede significar muchas acciones distintas:
+Avanzar·Subir·Agregar·Mezclar·Combinar
+IDEA CLA VE: La Madre de las Operaciones
+Quiero que tengas esto muy claro: aunque m ´as adelante operemos con n ´umeros
+negativos, fracciones o irracionales,el concepto de ”juntar”nunca cambiar´ a. La
+suma es la madre de todas las operaciones y el origen de todo lo complejo que
+viene despu´es.
+Otra forma poderosa de visualizarla es como una adici´on de longitudes en la recta num´eri-
+ca. Si tienes una barra de longitud 4 y le pegas una de longitud 5, el resultado es inevita-
+blemente 9.
+Naomi Stephanie Urrea Salinas 274 unidades
+5 unidades
+0 1 2 3 4 5 6 7 8 9 10
+Total:4+5=9
+Naomi Stephanie Urrea Salinas 28
+--- 5.La resta y los enteros.pdf ---
+2.6. Las operaciones inversas: La resta, el inverso de la suma
+En la vida real, casi todas las acciones tienen su contraparte.
+En la f´ısica: Prot´on (+) vs Electr ´on (−).
+En la econom´ıa: Ganancias vs P´erdidas.
+En el tiempo: Futuro vs Pasado.
+La realidad est ´a llena de estas dualidades. En el caso de la suma, surgi ´o la necesidad
+l´ogica: si pod´ıamos juntar cosas, tambi´en deb´ıamos poder separarlas.
+Para esto, debemos ser capaces de responder preguntas como esta:
+Si tengo 5 unidades y le agrego una cantidad desconocida para llegar a 9, ¿cu´ al fue esa cantidad?
+Matem´aticamente, esto es el nacimiento de la Ecuaci´on:
+5+□=9
+Ve´amoslo gr´aficamente:
+Tengo 5
++ ?
+Agrego
+=
+Total 9
+Y en la recta num´erica, se ve como un ”salto fantasma”que nos falta dar:
+0 1 2 3 4 5 6 7 8 9 10
++5 +?
+Para resolver este misterio, inventamos una nueva operaci ´on que ”deshace”lo que hizo
+la suma. La llamamosRESTA (-).
+9−5=4
+Visualmente, restar es la acci´on dedevolverseo retroceder en la recta num ´erica.
+Naomi Stephanie Urrea Salinas 290 1 2 3 4 5 6 7 8 9 10
+-5 (Quitar)
+Quedan 4
+Operaciones Inversas
+La suma y la resta son las dos caras de la misma moneda.
+Suma:Juntar, Avanzar.
+Resta:Separar, Retroceder.
+Esta dualidad es ley en matem´aticas: siempre que aprendas a hacer algo, inmedia-
+tamente debes aprender a deshacerlo.
+Naomi Stephanie Urrea Salinas 302.7. Extendiendo la Recta: Los N ´ umeros Enteros (Z)
+Como siempre en matem´aticas, cada vez que solucionamos un problema, aparecen nue-
+vas preguntas que no podemos explicar con lo que ya tenemos. De esta tensi ´on nace la
+necesidad de inventar conceptos nuevos y m ´as poderosos. Esto se repetir ´a una y otra
+vez, y es el verdadero motor de la construcci´on del conocimiento.
+Observa el siguiente problema, uno que para nuestros antepasados era un verdadero
+dolor de cabeza. Imagina a un comerciante que tiene6 monedas, pero debe pagar una
+deuda de8. ¿Con cu ´anto se queda?
+Si llevamos el concepto de resta a la recta num´erica, ocurrir´ıa lo siguiente:
+N
+1 2 3 4 5 6 7 80
+Tengo 6
+Debo 8
+?
+No existe enN
+El gran problema es que, al retroceder 8 pasos desde el 6, aterrizamos en un territorio
+queno existeen el conjunto de los N ´umeros Naturales. Sin embargo, en la realidad del
+comerciante, la situaci´on es clara: ahora tiene unadeuda de 2 monedas.
+Podemos notar algo muy interesante: el “tama ˜no” de esa deuda (la distancia del nuevo
+punto al cero) es igual a la distancia del 0 al 2. La ´unica diferencia es ladirecci´ on. En-
+tonces, ¿no ser´ıa l´ogico asignar n´umeros hacia el lado izquierdo para indicar “deudas” o
+“direcciones opuestas”?
+2.7.1. La Creaci´ on del Espejo
+Esta problem´atica forz´o la necesidad deextender la recta num´ erica. Se cre´o un reflejo de
+los naturales al otro lado del cero, un mundo sim ´etrico de cantidades negativas. As ´ı, si
+“tener 5” est´a a la derecha, “deber 5” estar´a a la izquierda, en el -5.
+Naomi Stephanie Urrea Salinas 31EL ESPEJO (0)
+1 2 3 4 5 6
+N
+-1-2-3-4-5-6
+Z−
+Deber 2 Tener 2
+Aqu´ı es donde nacen losN ´ umeros Enteros (Z).
+HISTORIA: Una idea controversial
+Hist´oricamente, este fue un paso gigante. Grandes civilizaciones como la **griega**
+consideraban los n ´umeros negativos como “absurdos”, ya que no se pod´ıan “ver”
+o “tocar” (no existe un cuadrado de lado negativo). Fueron los matem ´aticos en la
+**India y China**, motivados por problemas de contabilidad y deudas, quienes pri-
+mero les dieron un significado formal. En Europa no fueron plenamente aceptados
+hasta el Renacimiento.
+IDEA CLA VE: Distinci´ on Clave: Objeto vs. Acci´ on
+Es vital que no confundas estas dos ideas:
+El N ´ umero Negativo (Sustantivo):Es un objeto, un ingrediente. Ejemplo:−5
+(una deuda).
+La Resta (Verbo):Es una operaci ´on, una acci ´on. Ejemplo: 8−3 (la acci ´on de
+quitar).
+Aunque usan el mismo s´ımbolo (la rayita), conceptualmente son distintos: uno es
+qui´ en esy el otro esqu´ e hace.
+Naomi Stephanie Urrea Salinas 322.8. La manifestaci´ on de la nada: La idea del 0
+A lo largo de la historia, resolver un problema casi siempre ha abierto la puerta a uno
+nuevo. De todos los conceptos abstractos, quiz ´as ninguno fue tan revolucionario ni tan
+dif´ıcil de concebir como la idea de la nada: el n´umerocero.
+Es f ´acil contar las cosas que existen: una manzana, dos personas, tres estrellas. Pero,
+¿c´omo representas laausenciade manzanas? ¿C ´omo se escribe “nada”? Esta pregunta
+fue un obst´aculo filos´ofico y matem´atico durante milenios.
+2.8.1. El Cero como un Espacio Vac´ ıo
+Las primeras civilizaciones no pensaban en el cero como un n ´umero, sino como unmar-
+cador de posici´ on.
+HISTORIA: Babilonia y Maya
+Babilonia (300 a.C.):Necesitaban diferenciar n ´umeros como 207 de 27. Para
+indicar la ausencia de decenas, dejaban un espacio vac´ıo o usaban dos cu˜nas
+inclinadas.
+Maya (Siglo IV d.C.):En su calendario ultra-preciso, usaban un glifo en for-
+ma de concha o caracol para indicar “ausencia”, pero no operaban con ´el
+matem´aticamente.
+Visualmente, el problema que resolvieron era este:
+2 7vs27
+Sin ese espacio (o s´ımbolo), el 207 se confundir´ıa con el 27.
+2.8.2. El Nacimiento de un N ´ umero: India
+El salto conceptual revolucionario ocurri´o en laIndia. All ´ı, el cero pas´o de ser un espacio
+vac´ıo a unn ´ umero por derecho propio. En el a˜no628 d.C., el matem ´aticoBrahmagupta
+estableci´o las reglas formales en su obraBrahmasphutasiddhanta.
+Las Reglas de Brahmagupta
+Defini´o al cero como el resultado dea−a=0 y describi ´o sus propiedades funda-
+mentales:
+a+0=a a−0=a a·0=0
+Brahmagupta tambi´en trabaj´o con los negativos, llam´andolos “deudas” en contra-
+posici´on a las “fortunas”.
+Naomi Stephanie Urrea Salinas 332.8.3. El Viaje de una Idea
+Desde la India, la idea emprendi´o un largo viaje a trav´es del mundo ´arabe hasta Europa.
+La evoluci´on de la palabra misma nos cuenta su historia:
+India
+Shunya
+(Vac´ıo)
+Arabia
+Sifr
+(Vac´ıo)
+Europa
+Zephirum
+(Latinizaci´on)
+Italia
+Zefiro→Cero
+(Origen de la palabra “Cifra”)
+2.8.4. La Nueva Recta Num´ erica
+Con la aceptaci ´on del cero y los negativos, la recta num ´erica finalmente se complet ´o. El
+cero ya no es solo “la nada”, sino elcentro del universo num´ erico: el punto de equilibrio.
+0
+Origen
+1 2 3 4 5
+Positivos (Z+)
+-1-2-3-4-5
+Negativos (Z−)
+Naomi Stephanie Urrea Salinas 34
+--- 6.Regla de los signos.pdf ---
+2.9. El grupo de la suma: Una estructura sim´ etrica
+Es importante que empecemos a analizar las cualidades que tienen los objetos matem´ati-
+cos. Te dar ´as cuenta de que ciertos patrones se repiten una y otra vez. Existe toda una
+rama de las matem ´aticas llamada ´Algebra Abstractaque estudia estas estructuras. Por
+ahora, basta con que sepas que las operaciones tienen un esqueleto invisible que las sos-
+tiene.
+En el caso de la suma con los n´umeros enteros, esta tiene cuatro propiedades fundamen-
+tales.
+2.9.1. Propiedades de la Suma enZ
+1. Propiedad Conmutativa (El orden no importa)
+Intuitivamente, sabemos que da lo mismo juntar 3 manzanas con 5, que 5 manzanas con
+3; el total siempre ser´a 8.
+a+b=b+a
+Ejemplo:7+ (−2) =5 y(−2) +7=5
+2. Propiedad Asociativa (La forma de agrupar no importa)
+Si tienes que sumar varios n ´umeros, da igual cu ´ales dos juntes primero. Esto nos da la
+libertad de agrupar como nos convenga.
+(a+b) +c=a+ (b+c)
+Ejemplo:(4+5) + (−3) =6 y 4+ (5−3) =6
+3. Elemento Neutro (El n ´ umero que no hace nada)
+Existe un n ´umero ´unico, elcero (0), que al ser sumado a cualquier otro n ´umero, no lo
+modifica. Es el punto de partida. Se llamaneutro aditivo.
+a+0=a
+Ejemplo:−8+0=−8
+4. Elemento Inverso (La idea de “deshacer”)
+Para cada n´umero en la recta, existe un gemelo opuesto al otro lado del cero. Al sumarlos,
+se anulan mutuamente y el resultado es el neutro (0). Se llamainverso aditivo u opuesto
+.
+Naomi Stephanie Urrea Salinas 35a+ (−a) =0
+5+ (−5) =0
+100+ (−100) =0
+−8+8=0
+1+ (−1) =0
+IDEA CLA VE: El Concepto de “Grupo”
+Estas cuatro propiedades (asociatividad, conmutatividad, neutro e inverso) le en-
+tregan a la suma una estructura matem ´atica poderosa que en la universidad lla-
+mar´asGRUPO. ¿Por qu ´e es importante? Porque crea unasimetr´ ıa perfecta.
+Se forma un espejo donde el centro es el 0, y cada elemento tiene su reflejo exacto:
+-5 -4 -3 -2 -1 0 1 2 3 4 5Neutro
+Simetr´ıa Perfecta
+Naomi Stephanie Urrea Salinas 362.10. La Regla de los Signos
+Ahora que entendemos la estructura del grupo, debemos aterrizar estas ideas para com-
+prender las normass que rigen la interacci ´on de los n ´umeros: la famosaRegla de los
+Signos.
+La estructura sim´etrica del grupo de la suma nos marca la cancha. El cero es el centro, el
+´arbitro imparcial.
+Adelante del 0:Positivo (+)→Avanzar.
+Antes del 0:Negativo (-)→Retroceder.
+Adem´as, tenemos dos operaciones que funcionan como ´ordenes:
+S´ ımbolo Orden que da
++(Suma) Directa:Haz lo que dice el n ´umero.
+−(Resta) Inversa:Hazlo contrarioa lo que dice el n ´umero.
+Analicemos las 4 combinaciones posibles usando esta l´ogica de movimiento.
+2.10.1. Caso 1: Sumar un n ´ umero positivo (+·+)
+Ejemplo:5+6
+Ubicaci´ on:5.
+N ´ umero (+6):Dice “Avanza 6”.
+Operaci´ on (+):Dice “Hazlo directo”.→Avanzamos.
+Inicio (5)
+Avanza 6
+Fin (11)
+2.10.2. Caso 2: Sumar un n ´ umero negativo (+· −)
+Ejemplo:7+ (−6)
+Ubicaci´ on:7.
+N ´ umero (-6):Dice “Retrocede 6”.
+Naomi Stephanie Urrea Salinas 37Operaci´ on (+):Dice “Hazlo directo”.→Retrocedemos.
+Inicio (7)
+Retrocede 6
+Fin (1)
+2.10.3. Caso 3: Restar un n ´ umero positivo (− ·+)
+Aqu´ı entra el efecto espejo.Ejemplo:8−(+4)
+Ubicaci´ on:8.
+N ´ umero (+4):Dice “Avanza 4”.
+Operaci´ on (-):Dice “Haz lo contrario”.
+Resultado:Lo contrario de avanzar esRetroceder.
+Inicio (8)
+Lo contrario a avanzar 4
+= Retroceder 4
+Fin (4)
+2.10.4. Caso 4: Restar un n ´ umero negativo (− · −)
+El caso que hace explotar la cabeza, explicado con l´ogica simple.Ejemplo:6−(−3)
+Ubicaci´ on:6.
+N ´ umero (-3):Dice “Retrocede 3”.
+Operaci´ on (-):Dice “Haz lo contrario”.
+Resultado:¿Qu ´e es lo contrario a retroceder? ¡Avanzar!
+Inicio (6)
+Lo contrario a retroceder 3
+= Avanzar 3
+Fin (9)
+2.10.5. La L´ ogica del Lenguaje
+¿Te suena conocido? Esto no es solo matem ´aticas, esL´ ogica Proposicional. El lenguaje
+funciona igual. La negaci´on (−) invierte el valor de verdad.
+Mira c´omo funciona la l´ogica cuando calificamos a una persona:
+Naomi Stephanie Urrea Salinas 38LA L ´OGICA DE LOS SIGNOS EN EL LENGUAJE
+1. T ´u ERES(+)RESPONSABLE(+)→PersonaResponsable (+)
+2. T ´u ERES(+)IRRESPONSABLE(-)→PersonaIrresponsable (-)
+3. T ´u NO(-)ERES RESPONSABLE(+)→PersonaIrresponsable (-)
+4. T ´u NO(-)ERES IRRESPONSABLE(-)→PersonaResponsable (+)
+Decir “No soy irresponsable” es una doble negaci´ on que se convierte en una afirmaci´ on positiva.
+Esta es la raz´on profunda de por qu´e “menos por menos es m´as”. No es magia, es l´ogica
+pura.
+Naomi Stephanie Urrea Salinas 39
