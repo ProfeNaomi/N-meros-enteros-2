@@ -6,154 +6,165 @@ random.seed(42)
 def generate_exercises():
     exercises = []
     
-    # Levels:
-    # 1. Suma básica de enteros (1-20)
-    # 2. Resta básica de enteros (21-40)
-    # 3. Suma y resta combinada (41-60)
-    # 4. Multiplicación y división (61-80)
-    # 5. Operatoria combinada PAPOMUDAS (81-100)
-
     for i in range(1, 101):
         question = ""
         steps = []
         answer = 0
         difficulty = ""
+        type_str = random.choice(['input', 'multiple_choice'])
+        options = []
 
         if i <= 20:
-            # Suma de enteros
-            difficulty = "Nivel 1: Suma Básica"
-            a = random.randint(-20, 20)
-            b = random.randint(-20, 20)
-            answer = a + b
-            question = f"{a} + {'(' + str(b) + ')' if b < 0 else b}"
-            if b < 0:
-                steps.append(f"{a} + ({b})")
-                steps.append(f"Regla de signos: + por - es -")
-                steps.append(f"{a} - {abs(b)}")
-            else:
-                steps.append(f"{a} + {b}")
+            difficulty = "Nivel 1: Números Naturales"
+            a = random.randint(1, 20)
+            b = random.randint(1, 20)
+            op = random.choice(['+', '-'])
+            if op == '-' and a < b:
+                a, b = b, a # Ensure answer >= 0
+            
+            question = f"{a} {op} {b}"
+            answer = a + b if op == '+' else a - b
+            steps.append(f"Planteamos la operación: {question}")
+            steps.append(f"Resolvemos directamente con números naturales.")
             steps.append(f"Resultado final: {answer}")
-
+            
         elif i <= 40:
-            # Resta de enteros
-            difficulty = "Nivel 2: Resta Básica"
-            a = random.randint(-20, 20)
-            b = random.randint(-20, 20)
-            answer = a - b
-            question = f"{a} - {'(' + str(b) + ')' if b < 0 else b}"
-            if b < 0:
-                steps.append(f"{a} - ({b})")
-                steps.append(f"Regla de signos: - por - es +")
-                steps.append(f"{a} + {abs(b)}")
-            else:
-                steps.append(f"{a} - {b}")
-            steps.append(f"Resultado final: {answer}")
-
-        elif i <= 60:
-            # Suma y resta combinada
-            difficulty = "Nivel 3: Suma y Resta Combinada"
+            difficulty = "Nivel 2: Números Enteros"
             a = random.randint(-15, 15)
             b = random.randint(-15, 15)
             c = random.randint(-15, 15)
             ops = random.choices(['+', '-'], k=2)
-            question = f"{a} {ops[0]} {'(' + str(b) + ')' if b < 0 else b} {ops[1]} {'(' + str(c) + ')' if c < 0 else c}"
             
-            step1_str = f"{a}"
-            if ops[0] == '+' and b < 0: step1_str += f" - {abs(b)}"
-            elif ops[0] == '-' and b < 0: step1_str += f" + {abs(b)}"
-            elif ops[0] == '+' and b >= 0: step1_str += f" + {b}"
-            elif ops[0] == '-' and b >= 0: step1_str += f" - {b}"
+            # format values
+            def fmt(val):
+                return f"({val})" if val < 0 else str(val)
             
-            if ops[1] == '+' and c < 0: step1_str += f" - {abs(c)}"
-            elif ops[1] == '-' and c < 0: step1_str += f" + {abs(c)}"
-            elif ops[1] == '+' and c >= 0: step1_str += f" + {c}"
-            elif ops[1] == '-' and c >= 0: step1_str += f" - {c}"
-            
+            question = f"{a} {ops[0]} {fmt(b)} {ops[1]} {fmt(c)}"
             steps.append(question)
-            steps.append(f"Resolviendo los signos: {step1_str}")
             
+            # Step 1: resolve signs
             val1 = a + b if ops[0] == '+' else a - b
+            op1_sign = " + " if b >= 0 else " - "
+            if ops[0] == '-': op1_sign = " - " if b >= 0 else " + "
+            steps.append(f"Paso 1 (Signos): {a}{op1_sign}{abs(b)} {ops[1]} {fmt(c)}")
             
-            steps.append(f"De izquierda a derecha: {val1} {'-' if (ops[1] == '+' and c < 0) or (ops[1] == '-' and c >= 0) else '+'} {abs(c)}")
+            # Step 2: resolve first two
+            steps.append(f"Paso 2 (Izquierda a Derecha): {val1} {ops[1]} {fmt(c)}")
             
             answer = val1 + c if ops[1] == '+' else val1 - c
             steps.append(f"Resultado final: {answer}")
-
-        elif i <= 80:
-            # Multiplicación y división
-            difficulty = "Nivel 4: Multiplicación y División"
-            if random.choice([True, False]):
-                a = random.randint(-12, 12)
-                if a == 0: a = 2
-                b = random.randint(-12, 12)
-                answer = a * b
-                question = f"{a} * {'(' + str(b) + ')' if b < 0 else b}"
-                steps.append(question)
-                steps.append(f"Multiplicamos los valores absolutos: {abs(a)} * {abs(b)} = {abs(answer)}")
-                sign_rule = "positivo" if (a < 0 and b < 0) or (a > 0 and b > 0) else "negativo"
-                if a == 0 or b == 0: sign_rule = "cero"
-                steps.append(f"Regla de signos: {sign_rule}")
-                steps.append(f"Resultado final: {answer}")
-            else:
-                b = random.randint(-10, 10)
-                if b == 0: b = 3
-                ans = random.randint(-10, 10)
-                a = b * ans
-                answer = ans
-                question = f"{a} / {'(' + str(b) + ')' if b < 0 else b}"
-                steps.append(question)
-                steps.append(f"Dividimos los valores absolutos: {abs(a)} / {abs(b)} = {abs(answer)}")
-                sign_rule = "positivo" if (a < 0 and b < 0) or (a > 0 and b > 0) else "negativo"
-                if a == 0: sign_rule = "cero"
-                steps.append(f"Regla de signos: {sign_rule}")
-                steps.append(f"Resultado final: {answer}")
-
-        else:
-            # PAPOMUDAS
-            difficulty = "Nivel 5: Operatoria Combinada (PAPOMUDAS)"
-            # Generar algo como a + b * c - d
+            
+        elif i <= 60:
+            difficulty = "Nivel 3: PAPOMUDAS (4 elementos)"
+            # pattern: a + b * c - d or similar
             a = random.randint(-10, 10)
             b = random.randint(-5, 5)
             c = random.randint(-5, 5)
             d = random.randint(-10, 10)
             
-            b_str = f"({b})" if b < 0 else f"{b}"
-            c_str = f"({c})" if c < 0 else f"{c}"
-            d_str = f"({d})" if d < 0 else f"{d}"
+            def fmt(val): return f"({val})" if val < 0 else str(val)
             
-            question = f"{a} + {b_str} * {c_str} - {d_str}"
+            question = f"{a} + {fmt(b)} * {fmt(c)} - {fmt(d)}"
             steps.append(question)
-            steps.append("Prioridad PAPOMUDAS: Primero las multiplicaciones y divisiones.")
+            steps.append("Prioridad PAPOMUDAS: Primero la multiplicación.")
+            
             mult_res = b * c
-            steps.append(f"{b_str} * {c_str} = {mult_res}")
+            steps.append(f"{fmt(b)} * {fmt(c)} = {mult_res}")
             
-            mult_str = f"({mult_res})" if mult_res < 0 else str(mult_res)
-            steps.append(f"La expresión queda: {a} + {mult_str} - {d_str}")
+            steps.append(f"La expresión queda: {a} + {fmt(mult_res)} - {fmt(d)}")
             
-            # Suma y resta
             step_eval = a + mult_res
-            steps.append(f"Resolvemos sumas y restas de izq a der: {a} + {mult_str} = {step_eval}")
+            steps.append(f"Suma: {a} + {fmt(mult_res)} = {step_eval}")
             
             answer = step_eval - d
-            steps.append(f"Finalmente: {step_eval} - {d_str}")
+            steps.append(f"Resta final: {step_eval} - {fmt(d)} = {answer}")
+
+        elif i <= 80:
+            difficulty = "Nivel 4: Grandes Operaciones"
+            # 10 to 12 elements. Let's make a simplified large expression
+            nums = [random.randint(-5, 5) for _ in range(10)]
+            ops = random.choices(['+', '-'], k=9)
             
-            if d < 0:
-                steps.append(f"Regla de signos: - por - es + => {step_eval} + {abs(d)}")
+            expr = str(nums[0])
+            for j in range(9):
+                val = nums[j+1]
+                v_str = f"({val})" if val < 0 else str(val)
+                expr += f" {ops[j]} {v_str}"
                 
+            question = expr
+            steps.append(question)
+            steps.append("Resolvemos de izquierda a derecha manejando los signos.")
+            
+            curr = nums[0]
+            for j in range(9):
+                nxt = nums[j+1]
+                if ops[j] == '+':
+                    curr += nxt
+                else:
+                    curr -= nxt
+            
+            answer = curr
+            steps.append(f"Podemos sumar todos los positivos y restarle la suma de los negativos, o ir paso a paso.")
             steps.append(f"Resultado final: {answer}")
+
+        else:
+            difficulty = "Nivel 5: Problemas Contextualizados"
+            templates = [
+                ("Juan tenía {a} pesos en su cuenta. Luego depositó {b} pesos, pero el banco le cobró {c} pesos por mantenimiento. ¿Cuál es su saldo final?", lambda a, b, c: a + b - c),
+                ("La temperatura a las 8 AM era de {a}°C. Al mediodía subió {b}°C, y en la noche bajó {c}°C. ¿Cuál fue la temperatura en la noche?", lambda a, b, c: a + b - c),
+                ("Un submarino estaba a {a} metros de profundidad (negativo). Luego ascendió {b} metros y finalmente descendió {c} metros. ¿A qué profundidad se encuentra ahora?", lambda a, b, c: a + b - c)
+            ]
+            
+            t_idx = random.randint(0, 2)
+            template, logic = templates[t_idx]
+            
+            if t_idx == 0:
+                a = random.randint(1000, 5000)
+                b = random.randint(500, 2000)
+                c = random.randint(100, 500)
+                a = -a if random.choice([True, False]) else a # can have debt
+            elif t_idx == 1:
+                a = random.randint(-10, 5)
+                b = random.randint(5, 15)
+                c = random.randint(5, 20)
+            else:
+                a = random.randint(-500, -100)
+                b = random.randint(50, 200)
+                c = random.randint(50, 300)
+            
+            question = template.format(a=a, b=b, c=c)
+            answer = logic(a, b, c)
+            steps.append(question)
+            steps.append(f"Identificamos los valores iniciales y los cambios (+ para aumentos/depósitos, - para descensos/cobros).")
+            steps.append(f"Operación: {a} + {b} - {c}")
+            steps.append(f"Resultado final: {answer}")
+
+        if type_str == 'multiple_choice':
+            # Generate 3 wrong options
+            options = [answer]
+            while len(options) < 4:
+                wrong = answer + random.randint(-10, 10)
+                if wrong not in options:
+                    options.append(wrong)
+            random.shuffle(options)
+        else:
+            options = []
 
         exercises.append({
             "id": i,
+            "type": type_str,
+            "options": options,
             "difficulty": difficulty,
             "question": question,
             "steps": steps,
             "answer": answer
         })
 
-    # Escribir el archivo
     with open("src/data/exercises.ts", "w", encoding="utf-8") as f:
         f.write("export interface Exercise {\n")
         f.write("  id: number;\n")
+        f.write("  type: 'input' | 'multiple_choice';\n")
+        f.write("  options?: number[];\n")
         f.write("  difficulty: string;\n")
         f.write("  question: string;\n")
         f.write("  steps: string[];\n")

@@ -147,7 +147,7 @@ export function NumberLineGame() {
           )}
           {step === 3 && (
             <p className="text-indigo-800 font-medium text-lg leading-snug">
-              El número a operar es <strong>{num2}</strong>. Al ser {num2 >= 0 ? 'positivo' : 'negativo'}, debemos <span className="font-black italic text-indigo-700">{num2 >= 0 ? 'avanzar' : 'retroceder'}</span> {distance} pasos.<br/>
+              El desplazamiento final es hacia la {finalResult >= num1 ? 'derecha' : 'izquierda'}. Por lo tanto, el movimiento físico es <span className={`font-black italic px-2 py-0.5 rounded ${finalResult >= num1 ? 'bg-blue-100 text-blue-700' : 'bg-red-100 text-red-700'}`}>{finalResult >= num1 ? 'Avanzar' : 'Retroceder'}</span> {Math.abs(finalResult - num1)} pasos.<br/>
               ¡Llegamos al <span className="font-black text-xl text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded ml-1">{finalResult}</span>!
             </p>
           )}
@@ -192,7 +192,7 @@ export function NumberLineGame() {
                 scale: 1, 
                 opacity: 1,
                 left: `${mapValueToPercentage(step >= 3 ? finalResult : num1)}%`,
-                scaleX: step >= 2 ? (operator === '+' ? 1 : -1) : 1,
+                scaleX: step >= 3 ? (finalResult >= num1 ? 1 : -1) : (step >= 2 ? (operator === '+' ? 1 : -1) : 1),
                 x: "-50%",
                 y: "-100%"
               }}

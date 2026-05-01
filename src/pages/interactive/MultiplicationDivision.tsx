@@ -23,12 +23,14 @@ export function MultiplicationDivision() {
   const calculateFinal = () => {
     if (operator === '*') return num1 * num2;
     if (num2 === 0) return 'Indefinido';
-    return num1 / num2;
+    const res = num1 / num2;
+    return Number.isInteger(res) ? res : Number(res.toFixed(5));
   };
   
   const finalResult = calculateFinal();
   
-  const valResult = operator === '*' ? val1 * val2 : (val2 !== 0 ? val1 / val2 : 'Indefinido');
+  const rawValResult = val2 !== 0 ? val1 / val2 : 'Indefinido';
+  const valResult = operator === '*' ? val1 * val2 : (typeof rawValResult === 'number' && !Number.isInteger(rawValResult) ? Number(rawValResult.toFixed(5)) : rawValResult);
   const signResult = (num1 >= 0 && num2 >= 0) || (num1 < 0 && num2 < 0) ? '+' : '-';
 
   const nextStep = () => {

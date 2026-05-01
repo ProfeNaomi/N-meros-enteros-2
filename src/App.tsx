@@ -1,63 +1,86 @@
 import React, { useState } from 'react';
-import { Sidebar } from './components/Sidebar';
-import { Theory } from './pages/Theory';
-import { NumberLineGame } from './pages/interactive/NumberLineGame';
-import { MultiplicationDivision } from './pages/interactive/MultiplicationDivision';
-import { Exercises } from './pages/Exercises';
-import { Menu } from 'lucide-react';
+import { Dashboard } from './pages/Dashboard';
+import { ModuleContainer } from './components/ModuleContainer';
+import { Module1_2 } from './components/modules/Module1_2';
+import { Module3 } from './components/modules/Module3';
+import { Module4 } from './components/modules/Module4';
+import { Module5 } from './components/modules/Module5';
+import { Module6 } from './components/modules/Module6';
+import { Module7 } from './components/modules/Module7';
+import { Module8 } from './components/modules/Module8';
+import { Module9 } from './components/modules/Module9';
+import { Module10 } from './components/modules/Module10';
+import { Module11 } from './components/modules/Module11';
+import { Module12 } from './components/modules/Module12';
+import { Module13 } from './components/modules/Module13';
+import { Module14 } from './components/modules/Module14';
+import { Module15 } from './components/modules/Module15';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<string>('teoria-1');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [activeModuleId, setActiveModuleId] = useState<number | null>(null);
 
-  const renderContent = () => {
-    if (currentPage.startsWith('teoria-')) {
-      return <Theory sectionId={currentPage} />;
-    }
-    
-    if (currentPage === 'app-suma-resta') {
-      return <NumberLineGame />;
-    }
-    
-    if (currentPage === 'app-multi-div') {
-      return <MultiplicationDivision />;
-    }
-    
-    if (currentPage === 'ejercicios') {
-      return <Exercises />;
-    }
-    
-    return <div>Página no encontrada</div>;
+  const renderModuleContent = (moduleId: number) => {
+    return (props: { onComplete: () => void; onError: (hint: string) => void }) => {
+      switch (moduleId) {
+        case 1:
+        case 2:
+          return <Module1_2 {...props} />;
+        case 3:
+          return <Module3 {...props} />;
+        case 4:
+          return <Module4 {...props} />;
+        case 5:
+          return <Module5 {...props} />;
+        case 6:
+          return <Module6 {...props} />;
+        case 7:
+          return <Module7 {...props} />;
+        case 8:
+          return <Module8 {...props} />;
+        case 9:
+          return <Module9 {...props} />;
+        case 10:
+          return <Module10 {...props} />;
+        case 11:
+          return <Module11 {...props} />;
+        case 12:
+          return <Module12 {...props} />;
+        case 13:
+          return <Module13 {...props} />;
+        case 14:
+          return <Module14 {...props} />;
+        case 15:
+          return <Module15 {...props} />;
+        // Temporarily fallback for other modules
+        default:
+          return (
+            <div className="text-center p-12">
+              <h2 className="text-2xl font-bold text-slate-700 mb-4">Módulo {moduleId} en construcción</h2>
+              <p className="text-slate-500 mb-8">Pronto añadiremos más contenido interactivo aquí.</p>
+              <button 
+                onClick={props.onComplete}
+                className="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl transition-all"
+              >
+                Completar Módulo (Temporal)
+              </button>
+            </div>
+          );
+      }
+    };
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-sky-50 font-sans text-slate-800 overflow-hidden">
-      {/* Header Navigation */}
-      <header className="bg-white border-b-4 border-indigo-200 px-4 lg:px-8 py-4 flex justify-between items-center z-30 shrink-0">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 lg:w-12 lg:h-12 bg-indigo-500 rounded-2xl flex items-center justify-center text-white font-bold text-xl lg:text-2xl shadow-lg shadow-indigo-100">Z</div>
-          <h1 className="text-lg lg:text-2xl font-black text-indigo-900 tracking-tight">Aventura con Números Enteros</h1>
-        </div>
-        <button 
-          onClick={() => setIsSidebarOpen(true)}
-          className="lg:hidden p-2 text-slate-500 hover:bg-slate-100 rounded-xl"
+    <div className="min-h-screen bg-sky-50 font-sans text-slate-800">
+      {activeModuleId === null ? (
+        <Dashboard onSelectModule={setActiveModuleId} />
+      ) : (
+        <ModuleContainer 
+          moduleId={activeModuleId} 
+          onBack={() => setActiveModuleId(null)}
         >
-          <Menu className="w-6 h-6" />
-        </button>
-      </header>
-
-      <div className="flex-1 flex overflow-hidden lg:p-6 lg:gap-6">
-        <Sidebar 
-          currentPage={currentPage}
-          onNavigate={setCurrentPage}
-          isOpen={isSidebarOpen}
-          setIsOpen={setIsSidebarOpen}
-        />
-        
-        <main className="flex-1 overflow-y-auto p-4 lg:p-0">
-          {renderContent()}
-        </main>
-      </div>
+          {renderModuleContent(activeModuleId)}
+        </ModuleContainer>
+      )}
     </div>
   );
 }

@@ -1,5 +1,82 @@
-import React from 'react';
-import { Layers, Map, Compass, ArrowRight, ArrowLeft, RefreshCw, Hand, ShieldAlert, CheckCircle2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { Layers, Map, Compass, ArrowRight, ArrowLeft, RefreshCw, Hand, ShieldAlert, CheckCircle2, Play } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+
+function InteractiveSetsDiagram() {
+  const [step, setStep] = useState(0);
+  const steps = [
+    { name: "Naturales (ℕ)", text: "1, 2, 3...", desc: "Los usamos para contar. OJO: El cero (0) NO es natural según el Mineduc." },
+    { name: "Enteros (ℤ)", text: "... -2, -1, 0, 1, 2...", desc: "Incluyen los naturales, el cero y los negativos (deudas, bajo nivel del mar)." },
+    { name: "Racionales (ℚ)", text: "1/2, -0.5, 75%", desc: "Cualquier número que se pueda escribir como fracción. Son de lo continuo, para medir partes." },
+    { name: "Reales (ℝ)", text: "ℚ ∪ ℚ*", desc: "Racionales unidos con los Irracionales (como π o √2). Completan la recta sin dejar huecos." }
+  ];
+
+  return (
+    <div className="flex flex-col items-center mt-8 space-y-6">
+      <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
+        {/* R */}
+        <motion.div 
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: step >= 3 ? 1 : 0.8, opacity: step >= 3 ? 1 : 0 }}
+          className="absolute w-full h-full rounded-full border-4 border-emerald-500 bg-emerald-50 flex flex-col items-center justify-start pt-4 shadow-lg transition-all duration-500"
+        >
+          <span className="font-black text-emerald-700 text-lg">ℝ</span>
+        </motion.div>
+        
+        {/* Q */}
+        <motion.div 
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: step >= 2 ? 1 : 0.8, opacity: step >= 2 ? 1 : 0 }}
+          className="absolute w-5/6 h-5/6 rounded-full border-4 border-sky-500 bg-sky-50 flex flex-col items-center justify-start pt-4 shadow-lg transition-all duration-500 mt-4"
+        >
+          <span className="font-black text-sky-700 text-lg">ℚ</span>
+        </motion.div>
+        
+        {/* Z */}
+        <motion.div 
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: step >= 1 ? 1 : 0.8, opacity: step >= 1 ? 1 : 0 }}
+          className="absolute w-4/6 h-4/6 rounded-full border-4 border-indigo-500 bg-indigo-50 flex flex-col items-center justify-start pt-4 shadow-lg transition-all duration-500 mt-8"
+        >
+          <span className="font-black text-indigo-700 text-lg">ℤ</span>
+        </motion.div>
+        
+        {/* N */}
+        <motion.div 
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: step >= 0 ? 1 : 0.8, opacity: step >= 0 ? 1 : 0 }}
+          className="absolute w-3/6 h-3/6 rounded-full border-4 border-rose-500 bg-rose-50 flex flex-col items-center justify-center shadow-lg transition-all duration-500 mt-12"
+        >
+          <span className="font-black text-rose-700 text-2xl mb-1">ℕ</span>
+          <span className="text-xs font-bold text-rose-600">1, 2, 3...</span>
+        </motion.div>
+      </div>
+      
+      <div className="w-full bg-white p-6 rounded-2xl border-2 border-slate-200 shadow-sm text-center min-h-[140px] flex flex-col justify-center">
+        <h4 className="text-xl font-black text-slate-800 mb-2">{steps[step].name}</h4>
+        <p className="font-mono text-indigo-600 font-bold mb-2">{steps[step].text}</p>
+        <p className="text-slate-600">{steps[step].desc}</p>
+      </div>
+
+      <div className="flex gap-4">
+        <button 
+          onClick={() => setStep(s => Math.max(0, s - 1))}
+          disabled={step === 0}
+          className="px-6 py-2 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 disabled:opacity-50 transition-colors"
+        >
+          Anterior
+        </button>
+        <button 
+          onClick={() => setStep(s => Math.min(3, s + 1))}
+          disabled={step === 3}
+          className="flex items-center gap-2 px-6 py-2 bg-indigo-500 text-white font-bold rounded-xl hover:bg-indigo-600 disabled:opacity-50 transition-colors shadow-md shadow-indigo-200"
+        >
+          Explorar <Play className="w-4 h-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 export type TheorySection = {
   id: string;
@@ -51,50 +128,10 @@ export const theorySections: TheorySection[] = [
             La Jerarquía de los Números (Las Muñecas Rusas)
           </h3>
           <p className="text-slate-600 font-medium text-lg">
-            Los conjuntos numéricos están organizados uno dentro del otro. Para la prueba PAES nos enfocaremos hasta los Reales (ℝ).
+            Los conjuntos numéricos están organizados uno dentro del otro. Interactúa con el diagrama para explorarlos:
           </p>
 
-          <div className="relative py-8 flex flex-col gap-4">
-            <div className="bg-white border-2 border-slate-200 p-4 rounded-2xl shadow-sm ml-0 sm:ml-0 z-50 hover:scale-[1.02] transition-transform">
-              <div className="flex items-center gap-4">
-                <span className="text-4xl font-black text-indigo-500 w-12 text-center">ℕ</span>
-                <div>
-                  <h4 className="font-black text-slate-800 text-lg">Naturales (1, 2, 3...)</h4>
-                  <p className="text-slate-500 text-sm">Los usamos para contar. OJO: El cero (0) NO es natural según el Mineduc.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-indigo-50 border-2 border-indigo-200 p-4 rounded-2xl shadow-sm ml-4 sm:ml-8 z-40 hover:scale-[1.02] transition-transform">
-              <div className="flex items-center gap-4">
-                <span className="text-4xl font-black text-indigo-600 w-12 text-center">ℤ</span>
-                <div>
-                  <h4 className="font-black text-indigo-900 text-lg">Enteros (... -2, -1, 0, 1, 2 ...)</h4>
-                  <p className="text-indigo-700 text-sm">Incluyen a los naturales, el cero y los negativos (deudas, bajo nivel del mar).</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-sky-50 border-2 border-sky-200 p-4 rounded-2xl shadow-sm ml-8 sm:ml-16 z-30 hover:scale-[1.02] transition-transform">
-              <div className="flex items-center gap-4">
-                <span className="text-4xl font-black text-sky-600 w-12 text-center">ℚ</span>
-                <div>
-                  <h4 className="font-black text-sky-900 text-lg">Racionales (1/2, -0.5, 75%)</h4>
-                  <p className="text-sky-700 text-sm">Cualquier número que se pueda escribir como fracción. Son de lo continuo, para medir partes.</p>
-                </div>
-              </div>
-            </div>
-            
-            <div className="bg-emerald-50 border-2 border-emerald-200 p-4 rounded-2xl shadow-sm ml-12 sm:ml-24 z-20 hover:scale-[1.02] transition-transform">
-              <div className="flex items-center gap-4">
-                <span className="text-4xl font-black text-emerald-600 w-12 text-center">ℝ</span>
-                <div>
-                  <h4 className="font-black text-emerald-900 text-lg">Reales (ℚ ∪ ℚ*)</h4>
-                  <p className="text-emerald-700 text-sm">Racionales unidos con los Irracionales (como π o √2). Completan la recta sin dejar huecos.</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          <InteractiveSetsDiagram />
         </div>
       </div>
     )
